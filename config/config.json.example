@@ -4,5 +4,12 @@
   },
   "discord": {
     "webhook_url": "YOUR_DISCORD_WEBHOOK_URL_HERE"
+  },
+  "polling": {
+    "interval_seconds": 60,
+    "enabled": true,
+    "monitor_comments": true,
+    "monitor_properties": true,
+    "monitor_content": true
   }
 }

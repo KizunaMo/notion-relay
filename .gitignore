@@ -2,6 +2,10 @@
 config/config.json
 .env
 
+# State files (contains page IDs and tracking data)
+state/
+snapshots/
+
 # Python
 __pycache__/
 *.py[cod]

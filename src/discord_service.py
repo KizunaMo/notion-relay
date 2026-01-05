@@ -91,6 +91,92 @@ class DiscordService:
             color=0x000000  # Black for Notion
         )
 
+    def send_comment_notification(self, comment_text: str, author_name: str,
+                                  page_title: str, page_url: str) -> bool:
+        """
+        Send notification for a new comment.
+
+        Args:
+            comment_text: The comment content
+            author_name: Name of the comment author
+            page_title: Title of the page
+            page_url: URL to the page
+
+        Returns:
+            True if successful
+        """
+        return self.send_embed(
+            title=f"💬 New Comment on '{page_title}'",
+            description=comment_text[:500],  # Limit length
+            url=page_url,
+            fields=[
+                {"name": "Author", "value": author_name, "inline": True},
+                {"name": "Page", "value": f"[{page_title}]({page_url})", "inline": True}
+            ],
+            color=0x2ECC71  # Green
+        )
+
+    def send_property_update_notification(self, page_title: str, page_url: str,
+                                          changed_properties: Dict[str, Any],
+                                          author_name: str) -> bool:
+        """
+        Send notification for page property updates.
+
+        Args:
+            page_title: Title of the page
+            page_url: URL to the page
+            changed_properties: Dictionary of changed properties
+            author_name: Name of the user who made changes
+
+        Returns:
+            True if successful
+        """
+        fields = [
+            {"name": "Updated By", "value": author_name, "inline": False}
+        ]
+
+        for prop_name, prop_value in list(changed_properties.items())[:10]:  # Limit to 10 fields
+            fields.append({
+                "name": prop_name,
+                "value": str(prop_value)[:100] if prop_value else "Empty",  # Limit length
+                "inline": True
+            })
+
+        return self.send_embed(
+            title=f"📝 Properties Updated: '{page_title}'",
+            description="Page properties have been modified",
+            url=page_url,
+            fields=fields,
+            color=0xF39C12  # Orange
+        )
+
+    def send_content_update_notification(self, page_title: str, page_url: str,
+                                         author_name: str,
+                                         content_preview: str = None) -> bool:
+        """
+        Send notification for page content updates.
+
+        Args:
+            page_title: Title of the page
+            page_url: URL to the page
+            author_name: Name of the user who made changes
+            content_preview: Optional preview of content changes
+
+        Returns:
+            True if successful
+        """
+        description = content_preview if content_preview else "Page content has been updated"
+
+        return self.send_embed(
+            title=f"✏️ Content Updated: '{page_title}'",
+            description=description[:500],  # Limit length
+            url=page_url,
+            fields=[
+                {"name": "Updated By", "value": author_name, "inline": True}
+            ],
+            color=0x3498DB  # Blue
+        )
+
     def _send_webhook(self, payload: Dict[str, Any]) -> bool:
         """
         Send a webhook request to Discord.

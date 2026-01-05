@@ -71,3 +71,14 @@ class ConfigManager:
         if not webhook or webhook == "YOUR_DISCORD_WEBHOOK_URL_HERE":
             raise ValueError("Discord webhook URL not configured in config.json")
         return webhook
+
+    def get_polling_config(self) -> Dict[str, Any]:
+        """Get the polling configuration."""
+        return {
+            'interval_seconds': self.get('polling', 'interval_seconds', default=60),
+            'enabled': self.get('polling', 'enabled', default=True),
+            'monitor_comments': self.get('polling', 'monitor_comments', default=True),
+            'monitor_properties': self.get('polling', 'monitor_properties', default=True),
+            'monitor_content': self.get('polling', 'monitor_content', default=True),
+            'target_databases': self.get('polling', 'target_databases', default=[])
+        }
