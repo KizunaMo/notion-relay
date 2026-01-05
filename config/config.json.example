@@ -1,0 +1,8 @@
+{
+  "notion": {
+    "integration_secret": "YOUR_NOTION_INTEGRATION_SECRET_HERE"
+  },
+  "discord": {
+    "webhook_url": "YOUR_DISCORD_WEBHOOK_URL_HERE"
+  }
+}
